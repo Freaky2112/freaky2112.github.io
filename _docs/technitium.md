@@ -54,6 +54,7 @@ sudo systemctl status dns.service
 ```
 
 **4. Update your Technitium Dns:**
+
 Just re-run the install script... 
 
 ```bash
