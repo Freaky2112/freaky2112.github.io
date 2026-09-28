@@ -53,6 +53,13 @@ The service runs natively via `systemd`. Check its status with:
 sudo systemctl status dns.service
 ```
 
+**4. Update your Technitium Dns:**
+Just re-run the install script... 
+
+```bash
+curl -sSL https://download.technitium.com/dns/install.sh | sudo bash
+```
+
 ---
 
 ## Method 2 — Docker / Docker Compose
