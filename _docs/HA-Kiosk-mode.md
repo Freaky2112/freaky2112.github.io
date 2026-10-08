@@ -109,6 +109,7 @@ sudo apt install --no-install-recommends chromium-browser unclutter -y
 (Note: On newer versions of Raspberry Pi OS, the package may just be named chromium).
 - Create the Kiosk Startup ScriptCreate a shell script that disables screen sleeping and launches Chromium directly into your Home Assistant address:
 - Create a script file in your home directory:
+
 ```bash
 nano ~/kiosk.sh
 ```
@@ -137,6 +138,7 @@ mkdir -p ~/.config/systemd/user/
 nano ~/.config/systemd/user/kiosk.service
 ```
 - Paste the service configuration (replace pi with your actual username if different):
+  
 ```bash
 ini[Unit]
 Description=Home Assistant Kiosk
@@ -149,6 +151,7 @@ Restart=always
 [Install]
 WantedBy=graphical-session.target
 ```
+
 Save and exit (Ctrl + O, Enter, Ctrl + X).Enable and start the service:
 ```bash
 systemctl --user daemon-reload
