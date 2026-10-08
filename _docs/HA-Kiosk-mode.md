@@ -65,7 +65,7 @@ To make it completely hands-off, you tell the Pi's system manager to run your st
 mkdir -p ~/.config/systemd/user/
 nano ~/.config/systemd/user/kiosk.service
 ```
-```text
+```bash
 [Unit]
 Description=Home Assistant Kiosk
 After=graphical-session.target
@@ -89,16 +89,16 @@ Finally, to get that premium, built-in look, use the **Kiosk Mode** plugin from 
 
 
 ----
-To set up a Home Assistant kiosk using a Raspberry Pi and a touchscreen, you need to install Raspberry Pi OS with a desktop environment, configure Chromium to launch in full-screen kiosk mode pointing to your Home Assistant URL, and set up an autostart service.1. Install and Configure Raspberry Pi OSFlash Raspberry Pi OS (with desktop) onto your SD card using the Raspberry Pi Imager.Boot up the Pi, complete the initial setup, and connect your touchscreen and network.Open a terminal (or connect via SSH) and update your system packages:
+To set up a Home Assistant kiosk using a Raspberry Pi and a touchscreen, you need to install Raspberry Pi OS with a desktop environment, configure Chromium to launch in full-screen kiosk mode pointing to your Home Assistant URL, and set up an autostart service.
+- Install and Configure Raspberry Pi OSFlash Raspberry Pi OS (with desktop) onto your SD card using the Raspberry Pi Imager.Boot up the Pi, complete the initial setup, and connect your touchscreen and network.Open a terminal (or connect via SSH) and update your system packages:
 ```bash
 sudo apt update
 sudo apt upgrade -y
 ```
-Use code with caution.Run the configuration tool:
+Run the configuration tool:
 ```bash
 sudo raspi-config
 ```
-Use code with caution.
 - Go to Display Options → set Underscan to No.
 - Go to System Options → Boot / Auto Login → select Desktop Autologin (so it logs into the graphical interface automatically).
 - Reboot your Pi. 
@@ -106,13 +106,13 @@ Use code with caution.
 ```bash
 sudo apt install --no-install-recommends chromium-browser unclutter -y
 ```
-Use code with caution.(Note: On newer versions of Raspberry Pi OS, the package may just be named chromium).
+(Note: On newer versions of Raspberry Pi OS, the package may just be named chromium).
 - Create the Kiosk Startup ScriptCreate a shell script that disables screen sleeping and launches Chromium directly into your Home Assistant address:
 - Create a script file in your home directory:
 ```bash
 nano ~/kiosk.sh
 ```
-Use code with caution.Paste the following configuration (replace http://homeassistant.local:8123 with your actual Home Assistant IP or local domain):
+Paste the following configuration (replace http://homeassistant.local:8123 with your actual Home Assistant IP or local domain):
 ```bash
 #!/bin/bash
 # Disable screen blanking and power management
@@ -126,17 +126,17 @@ unclutter -idle 0.5 -root &
 # Launch Chromium in kiosk mode
 chromium-browser --noerrdialogs --disable-infobars --kiosk http://homeassistant.local:8123
 ```
-- Use code with caution.Save and exit (Ctrl + O, Enter, then Ctrl + X).
+- Save and exit (Ctrl + O, Enter, then Ctrl + X).
 - Make the script executable:bashchmod +x ~/kiosk.sh
-- Use code with caution. Configure Auto-Run on Boot via SystemdTo make the script run automatically when the graphical desktop loads, create a systemd user service:Create a systemd directory if it doesn't exist:
+- Configure Auto-Run on Boot via SystemdTo make the script run automatically when the graphical desktop loads, create a systemd user service:Create a systemd directory if it doesn't exist:
 ```bash
 mkdir -p ~/.config/systemd/user/
 ```
-- Use code with caution.Create the service file:
+- Create the service file:
 ```bash
 nano ~/.config/systemd/user/kiosk.service
 ```
-- Use code with caution.Paste the service configuration (replace pi with your actual username if different):
+- Paste the service configuration (replace pi with your actual username if different):
 ```bash
 ini[Unit]
 Description=Home Assistant Kiosk
@@ -149,10 +149,10 @@ Restart=always
 [Install]
 WantedBy=graphical-session.target
 ```
-Use code with caution.Save and exit (Ctrl + O, Enter, Ctrl + X).Enable and start the service:
+Save and exit (Ctrl + O, Enter, Ctrl + X).Enable and start the service:
 ```bash
 systemctl --user daemon-reload
 systemctl --user enable kiosk.service
 systemctl --user start kiosk.service
 ```
-Use code with caution.5. Clean Up Home Assistant UI (Optional)To hide the sidebar and top navigation bars for a true wall-panel look:Install Kiosk Mode via HACS (Home Assistant Community Store) on your Home Assistant instance.Append ?kiosk to your dashboard URL (e.g., http://homeassistant.local) inside your kiosk.sh script to strip away extra UI elements.If you want to add an on-screen virtual keyboard for touch input or set up screen sleep automations via Home Assistant, let me know!
+Clean Up Home Assistant UI (Optional)To hide the sidebar and top navigation bars for a true wall-panel look:Install Kiosk Mode via HACS (Home Assistant Community Store) on your Home Assistant instance.Append ?kiosk to your dashboard URL (e.g., http://homeassistant.local) inside your kiosk.sh script to strip away extra UI elements.If you want to add an on-screen virtual keyboard for touch input or set up screen sleep automations via Home Assistant, let me know!
