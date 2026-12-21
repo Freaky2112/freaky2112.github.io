@@ -152,6 +152,7 @@ collections:
 
 ## 🧱 2. Layout (Main Template) — `_layouts/default.html`
 
+{% raw %}
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -171,6 +172,7 @@ collections:
 </body>
 </html>
 ```
+{% endraw %}
 
 ---
 

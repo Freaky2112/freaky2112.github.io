@@ -168,7 +168,7 @@ excerpt_separator: "<!--more-->"
 ```
 
 > **Note:** Replace `PAGE_TITLE` and `SITE_TITLE` with the actual Liquid variables in your real file:
-> `{{ page.title }}` and `{{ site.title }}`
+> {% raw %}`{{ page.title }}`{% endraw %} and {% raw %}`{{ site.title }}`{% endraw %}
 
 ---
 
@@ -437,16 +437,19 @@ permalink: /blog/
 
 FOR_LOOP_HERE
 ```
-```html
 > **Note:** In your actual `blog.md` file, replace `FOR_LOOP_HERE` with the real Liquid loop:
-> {% for post in site.posts %}
->   <div class="card">
->     <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
->     <p>{{ post.date | date: "%B %d, %Y" }}</p>
->     <p>{{ post.excerpt }}</p>
->   </div>
-> {% endfor %}
-> ```
+
+{% raw %}
+```html
+{% for post in site.posts %}
+  <div class="card">
+    <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+    <p>{{ post.date | date: "%B %d, %Y" }}</p>
+    <p>{{ post.excerpt }}</p>
+  </div>
+{% endfor %}
+```
+{% endraw %}
 
 ---
 
@@ -509,9 +512,9 @@ PAGE_CONTENT
 ```
 
  **Note:** In your actual `post.html` file use the real Liquid variables:
- - `{{ page.title }}` inside an `<h1>` tag
- - `{{ page.date | date: "%B %d, %Y" }}` inside `<p class="post-date">`
+ - {% raw %}`{{ page.title }}`{% endraw %} inside an `<h1>` tag
+ - {% raw %}`{{ page.date | date: "%B %d, %Y" }}`{% endraw %} inside `<p class="post-date">`
  - The reading time assign block
- - `{{ content }}`
+ - {% raw %}`{{ content }}`{% endraw %}
 
 Now change your layout in your posts from `layout: default` to `layout: post`.

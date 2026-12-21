@@ -105,6 +105,7 @@ I'm running a homelab focused on:
 
 ## 📝 Create File for Blog — `/blog.md`
 
+{% raw %}
 ```markdown
 ---
 layout: default
@@ -122,6 +123,7 @@ permalink: /blog/
   </div>
 {% endfor %}
 ```
+{% endraw %}
 
 ---
 
@@ -171,6 +173,7 @@ Add the Blog link:
 
 In `/_layouts/default.html`, add this snippet where you want it to appear:
 
+{% raw %}
 ```html
 {% if page.layout == "post" %}
   <p class="reading-time">
@@ -183,10 +186,12 @@ In `/_layouts/default.html`, add this snippet where you want it to appear:
 
 
 ```
+{% endraw %}
 ### Option B — Add to Posts Only (Recommended)
 
 Create `/_layouts/post.html`:
 
+{% raw %}
 ```html
 ---
 layout: default
@@ -204,6 +209,7 @@ layout: default
 
  {_{ content }_}  remove the _ on each side of the {...}
 ```
+{% endraw %}
 
 Then update your post front matter from:
 
