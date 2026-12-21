@@ -9,7 +9,7 @@ permalink: /projects/edge/
 1. A Excel File to assist you setup your Edge Router in CLI
 <br>
 <p align="left">
-  <img src="/assets/images/Edge.PNG" width="1000">
+  <img src="/assets/img/Edge.PNG" width="1000">
 </p>
 
 ---
