@@ -55,6 +55,7 @@ exclude:
   - vendor
   - README.md
   - old-posts
+  - indev
 
 # Plugins
 plugins:
