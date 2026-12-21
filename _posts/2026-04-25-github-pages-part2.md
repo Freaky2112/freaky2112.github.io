@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: default
 title: "GitHub Webpage 2/2"
 ---
 

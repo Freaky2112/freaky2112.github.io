@@ -1,4 +1,5 @@
 ---
+layout: default
 title: "Technitium DNS Cluster"
 permalink: /docs/technitium-cluster/
 ---

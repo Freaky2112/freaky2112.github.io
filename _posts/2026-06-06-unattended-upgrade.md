@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: default
 title: "Unattended Upgrades & Gmail SMTP Alerts"
 ---
 
