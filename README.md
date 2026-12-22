@@ -122,3 +122,4 @@ Change the `@import` at the top of `main.css` and the `--font-mono` / `--font-sa
 ---
 
 *Pimped with 💚 with Claude  for Freaky's Homelab*
+![CI](https://github.com/Freaky2112/Scripts/actions/workflows/ci.yml/badge.svg)
